@@ -284,13 +284,35 @@ body.owner .hd{top:44px}
 .dt-play .pl{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
 .dt-play .pl svg{width:64px;height:64px;fill:#fff;background:rgba(0,0,0,.55);border-radius:50%;padding:14px;box-shadow:0 6px 24px rgba(0,0,0,.5)}
 .dt-play b{position:absolute;inset-inline:0;bottom:0;padding:10px 14px;color:#fff;font-size:14px;background:linear-gradient(transparent,rgba(0,0,0,.8));text-align:start}
+
+.ck-hero{padding:18px 0 6px}
+.ck-hero h1{font-size:23px;margin:0 0 8px}
+.ck-hero p{color:#b9c3dc;font-size:14px;line-height:1.7;margin:0 0 12px}
+.ck-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:8px 0 4px}
+@media(max-width:520px){.ck-grid{grid-template-columns:1fr}}
+.ck-f{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+.ck-f label{display:block;font-size:12px;color:#9aa6c4;margin-bottom:6px;font-weight:700}
+.ck-f select,.ck-f input{width:100%;background:#0e1322;border:1px solid var(--line);color:#e8ecf7;border-radius:10px;padding:10px;font-size:13.5px;font-family:inherit}
+.ck-f input{margin-bottom:6px}
+.ck-res{margin-top:14px}
+.ck-row{display:flex;gap:10px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px;margin-bottom:8px}
+.ck-row img{width:44px;height:59px;object-fit:cover;border-radius:8px;flex:0 0 auto}
+.ck-row .m{flex:1;min-width:0}
+.ck-row .nm{font-weight:800;font-size:14px;margin-bottom:3px}
+.ck-row .why{font-size:12.5px;color:#a7b2cc;line-height:1.55}
+.ck-b{font-size:11.5px;font-weight:800;padding:4px 9px;border-radius:999px;white-space:nowrap}
+.b-ok{background:rgba(52,211,153,.15);color:#34d399;border:1px solid rgba(52,211,153,.35)}
+.b-low{background:rgba(251,191,36,.14);color:#fbbf24;border:1px solid rgba(251,191,36,.35)}
+.b-no{background:rgba(248,113,113,.13);color:#f87171;border:1px solid rgba(248,113,113,.32)}
+.ck-h2{font-size:16px;margin:20px 0 10px}
+.ck-note{font-size:12px;color:#8b96b4;line-height:1.7;margin:10px 0 0}
 </style>
 </head>
 <body>
 <div class="ownbar" id="ownbar"><span>⚠ وضع المالك — تجربة (الطلب مش حقيقي)</span><button id="ownOff">إيقاف</button></div>
 <header class="hd"><div class="wrap hd-in">
   <div class="brand"><div class="mark">ر</div><div><b>رعد جيمز</b><span>ألعاب إلكترونية أصلية</span></div></div>
-  <nav class="navtabs"><button class="nt on" id="tabShop">المتجر</button><button class="nt" id="tabFree">مجاني</button></nav>
+  <nav class="navtabs"><button class="nt on" id="tabShop">المتجر</button><button class="nt" id="tabFree">مجاني</button><button class="nt" id="tabCheck">جهازي</button></nav>
   <div class="hd-act"><button class="icob" id="cartBtn" aria-label="عربة الشراء">
     <svg viewBox="0 0 24 24"><path d="M6 6h15l-1.6 9H7.5L6 6z"/><path d="M6 6L5 3H2"/><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/></svg>
     <span class="cnt" id="cnt">0</span></button></div>
@@ -409,6 +431,25 @@ body.owner .hd{top:44px}
   <section class="wrap"><h2 class="vh">كل الألعاب المجانية</h2><div class="grid" id="fgrid"></div></section>
 </main>
 
+<main id="vCheck" class="view">
+  <div class="wrap ck-hero">
+    <h1>هل جهازي يشغّل اللعبة؟</h1>
+    <p>اختار المعالج وكرت الشاشة والرام، وهقولك كل لعبة على الموقع هتشتغل عندك ولا لأ — بناءً على المتطلبات الرسمية اللي ناشرة اللعبة نفسها، مع سبب واضح لأي لعبة مش هتشتغل.</p>
+    <button class="btn btn-g" id="ckPreset">لابتوب 2011 (Pentium + 3 جيجا رام)</button>
+  </div>
+  <div class="wrap">
+    <div class="ck-grid">
+      <div class="ck-f"><label for="ckCpuSel">المعالج (CPU)</label><input id="ckCpuQ" type="search" placeholder="ابحث… i5-8400" autocomplete="off"><select id="ckCpuSel"></select></div>
+      <div class="ck-f"><label for="ckGpuSel">كرت الشاشة (GPU)</label><input id="ckGpuQ" type="search" placeholder="ابحث… GTX 1060" autocomplete="off"><select id="ckGpuSel"></select></div>
+      <div class="ck-f"><label for="ckRamSel">الرام</label><select id="ckRamSel"></select></div>
+      <div class="ck-f"><label for="ckDiskSel">مساحة فاضية على الهارد</label><select id="ckDiskSel"></select></div>
+    </div>
+    <div id="ckVerdict" class="ck-res"></div>
+    <h2 class="ck-h2">البرامج</h2>
+    <div id="ckApps"></div>
+    <p class="ck-note">النتيجة بتتحسب بمقارنة قطعة جهازك بالمتطلبات الرسمية المعلنة لكل لعبة على ستيم، وبالمتطلبات الرسمية للبرامج من صفحات مطوريها. المقارنة تقديرية: كروت الشاشة والمعلجات بتتقارن بأدائها النسبي، فلو قطعة عندك قريبة من الحد الأدنى النتيجة بتتكتب «على الحد» ومش بنأكد تشغيل مريح.</p>
+  </div>
+</main>
 <div class="dt" id="dt"><div class="dt-box">
   <button class="dt-x" id="dtX" aria-label="قفل">×</button>
   <div class="dt-hero" id="dtHero"></div>
@@ -689,7 +730,7 @@ function rm(id){delete cart[id];save();drawCart();toast("تم حذف اللعب�
 
 function openCart(){$("#dr").classList.add("on");$("#ov").classList.add("on");document.body.classList.add("lock")}
 function closeCart(){$("#dr").classList.remove("on");$("#ov").classList.remove("on");document.body.classList.remove("lock")}
-function view(id){["vShop","vCheckout","vConfirm","vFree"].forEach(v=>$("#"+v).classList.toggle("on",v===id));window.scrollTo(0,0)}
+function view(id){["vShop","vCheckout","vConfirm","vFree","vCheck"].forEach(v=>$("#"+v).classList.toggle("on",v===id));window.scrollTo(0,0)}
 
 function lines(a){return a.map(i=>'<div class="ol"><img src="'+i.g.img+'" alt="غلاف '+i.g.title+'"><div>'+i.g.title+"<span>"+money(i.g.price)+" × "+i.n+"</span></div><b>"+money(i.g.price*i.n)+"</b></div>").join("")}
 function drawCheckout(){$("#sumCount").textContent=count()+" لعبة في الطلب";$("#sumItems").innerHTML=count()?lines(items()):'<p class="h" style="margin:0">العربة فاضية.</p>';$("#sumSub").textContent=owner?"مجاني (وضع المالك)":money(total());$("#sumTotal").textContent=owner?"مجاني (وضع المالك)":money(total())}
@@ -739,10 +780,14 @@ function toast(m){const t=$("#ts");t.textContent=m;t.classList.add("on");clearTi
 /* ================= الأحداث ================= */
 $("#tabShop").addEventListener("click",function(){setTab("shop")});
 $("#tabFree").addEventListener("click",function(){setTab("free")});
+$("#tabCheck").addEventListener("click",function(){setTab("check")});
 function setTab(which){
-  const free=which==="free";
-  $("#tabShop").classList.toggle("on",!free);$("#tabFree").classList.toggle("on",free);
-  if(free){drawFChips();drawFree();view("vFree")}else{view("vShop")}
+  $("#tabShop").classList.toggle("on",which==="shop");
+  $("#tabFree").classList.toggle("on",which==="free");
+  $("#tabCheck").classList.toggle("on",which==="check");
+  if(which==="free"){drawFChips();drawFree();view("vFree")}
+  else if(which==="check"){view("vCheck")}
+  else{view("vShop")}
   window.scrollTo(0,0);
 }
 $("#fchips").addEventListener("click",function(e){const b=e.target.closest("[data-fc]");if(!b)return;fCat=b.getAttribute("data-fc");drawFChips();drawFree()});
@@ -869,6 +914,99 @@ $("#yr").textContent=new Date().getFullYear();
 if(STORE.whatsapp)$("#ftWa").href="https://wa.me/"+STORE.whatsapp+"?text="+encodeURIComponent("السلام عليكم، عندي استفسار عن لعبة في المتجر");else $("#ftWa").style.display="none";
 load();drawChips();drawCart();drawCheckout();view("vShop");
 if(location.hash==="#owner")ownSet(true);
+
+
+const CK_CPUS=[["Intel Pentium 4 (2005)", 3], ["Intel Core 2 Duo E8400", 6], ["Intel Core 2 Quad Q6600", 8], ["Intel Pentium B940 (2011)", 5], ["Intel Pentium G4560", 18], ["Intel Core i3-2100", 12], ["Intel Core i3-4330", 16], ["Intel Core i3-6100", 18], ["Intel Core i3-10100", 25], ["Intel Core i5-2500K", 18], ["Intel Core i5-3470", 20], ["Intel Core i5-4460", 21], ["Intel Core i5-6600K", 26], ["Intel Core i5-7400", 26], ["Intel Core i5-8400", 32], ["Intel Core i5-9400F", 33], ["Intel Core i5-10400", 36], ["Intel Core i5-12400", 46], ["Intel Core i5-13400", 50], ["Intel Core i7-3770", 22], ["Intel Core i7-4770K", 26], ["Intel Core i7-6700", 30], ["Intel Core i7-8700K", 35], ["Intel Core i7-9700K", 38], ["Intel Core i7-10700K", 42], ["Intel Core i7-12700", 55], ["Intel Core i7-13700K", 60], ["AMD Athlon 64 X2 4000+", 4], ["AMD Phenom II X4 965", 10], ["AMD FX-6300", 14], ["AMD FX-8350", 18], ["AMD Ryzen 3 1200", 22], ["AMD Ryzen 3 3200G", 28], ["AMD Ryzen 3 3300X", 32], ["AMD Ryzen 5 1600", 30], ["AMD Ryzen 5 2600", 33], ["AMD Ryzen 5 3600", 38], ["AMD Ryzen 5 5600", 46], ["AMD Ryzen 5 7600", 55], ["AMD Ryzen 7 2700X", 38], ["AMD Ryzen 7 3700X", 44], ["AMD Ryzen 7 5800X", 50], ["AMD Ryzen 7 7800X3D", 62], ["AMD Ryzen 9 5950X", 62]];
+const CK_GPUS=[["كرت مدمج قديم (Intel HD 3000 / GMA)", 1], ["Intel HD Graphics 4000", 1], ["Intel HD Graphics 4600", 2], ["Intel HD Graphics 530", 3], ["Intel UHD Graphics 630", 4], ["Intel Iris Xe (مدمج حديث)", 9], ["NVIDIA GeForce 9800 GT", 2], ["NVIDIA GeForce GTX 650", 5], ["NVIDIA GeForce GTX 660", 8], ["NVIDIA GeForce GTX 760", 10], ["NVIDIA GeForce GTX 960", 13], ["NVIDIA GeForce GTX 970", 16], ["NVIDIA GeForce GTX 1050 Ti", 15], ["NVIDIA GeForce GTX 1060 3GB", 20], ["NVIDIA GeForce GTX 1060 6GB", 22], ["NVIDIA GeForce GTX 1650", 20], ["NVIDIA GeForce GTX 1660 Super", 27], ["NVIDIA GeForce RTX 2060", 31], ["NVIDIA GeForce RTX 2060 Super", 33], ["NVIDIA GeForce RTX 3060", 38], ["NVIDIA GeForce RTX 3070", 44], ["NVIDIA GeForce RTX 4060", 42], ["NVIDIA GeForce RTX 4070", 50], ["AMD Radeon HD 4870", 3], ["AMD Radeon HD 7850", 6], ["AMD Radeon R9 285", 14], ["AMD Radeon RX 570", 21], ["AMD Radeon RX 580", 22], ["AMD Radeon RX 5700 XT", 33], ["AMD Radeon RX 6600", 34], ["AMD Radeon RX 6700 XT", 40], ["AMD Radeon RX 7600", 40], ["Intel Arc A380", 20], ["Intel Arc A750", 30], ["Intel Arc A770", 32]];
+const CK_RAMS=[2, 3, 4, 6, 8, 12, 16, 24, 32, 64];
+const CK_DISKS=[32, 64, 128, 256, 512, 1024, 2048];
+const CK_GAMES={"gta5": {"t": "GTA V", "min": {"c": 7, "g": 2, "r": 4, "d": 125, "cn": "core 2 quad", "gn": "9800 gt"}, "rec": {"c": 18, "g": 7, "r": 8, "d": 125, "cn": "i5", "gn": "hd 7870"}, "appid": "271590"}, "cyberpunk": {"t": "Cyberpunk 2077", "min": {"c": 28, "g": 20, "r": 12, "d": 70, "cn": "i7-6700", "gn": "gtx 1060"}, "rec": {"c": 28, "g": 21, "r": 16, "d": 70, "cn": "i7-12700", "gn": "rx 570"}, "appid": "1091500"}, "eldenring": {"t": "Elden Ring", "min": {"c": 19, "g": 22, "r": 12, "d": 60, "cn": "i5-8400", "gn": "gtx 1060"}, "rec": {"c": 28, "g": 27, "r": 16, "d": 60, "cn": "i7-8700k", "gn": "vega 56"}, "appid": "1245620"}, "rdr2": {"t": "Red Dead Redemption 2", "min": {"c": 14, "g": 11, "r": 8, "d": 150, "cn": "i5-2500k", "gn": "gtx 770"}, "rec": {"c": 26, "g": 21, "r": 12, "d": 150, "cn": "i7-4770k", "gn": "gtx 1060"}, "appid": "1174180"}, "witcher3": {"t": "The Witcher 3", "min": {"c": 19, "g": 25, "r": 12, "d": 0, "cn": "i5-8400", "gn": "gtx 1660"}, "rec": {"c": 28, "g": 31, "r": 16, "d": 0, "cn": "i7", "gn": "rx 6600 xt"}, "appid": "292030"}, "gow": {"t": "God of War", "min": {"c": 18, "g": 13, "r": 8, "d": 70, "cn": "i5-2500k", "gn": "gtx 960"}, "rec": {"c": 19, "g": 21, "r": 8, "d": 70, "cn": "i5-6600k", "gn": "gtx 1060"}, "appid": "1593500"}, "spiderman": {"t": "Spider-Man Remastered", "min": {"c": 13, "g": 12, "r": 8, "d": 75, "cn": "i3-4160", "gn": "gtx 950"}, "rec": {"c": 19, "g": 22, "r": 16, "d": 75, "cn": "i5-4670", "gn": "gtx 1060"}, "appid": "1817070"}, "re4": {"t": "Resident Evil 4", "min": {"c": 12, "g": 13, "r": 8, "d": 0, "cn": "i5-750", "gn": "gtx 1050 ti"}, "rec": {"c": 28, "g": 21, "r": 16, "d": 0, "cn": "i7", "gn": "rx 570"}, "appid": "2050650"}, "hogwarts": {"t": "Hogwarts Legacy", "min": {"c": 19, "g": 13, "r": 16, "d": 85, "cn": "i5-6600", "gn": "gtx 960"}, "rec": {"c": 28, "g": 21, "r": 16, "d": 85, "cn": "i7-8700", "gn": "rx 570"}, "appid": "990080"}, "forza5": {"t": "Forza Horizon 5", "min": {"c": 19, "g": 16, "r": 8, "d": 110, "cn": "i5-4460", "gn": "gtx 970"}, "rec": {"c": 19, "g": 23, "r": 16, "d": 110, "cn": "i5-8400", "gn": "rx 590"}, "appid": "1551360"}, "ittakestwo": {"t": "It Takes Two", "min": {"c": 12, "g": 8, "r": 8, "d": 50, "cn": "i3-2100", "gn": "gtx 660"}, "rec": {"c": 19, "g": 17, "r": 16, "d": 50, "cn": "i5", "gn": "gtx 980"}, "appid": "1426210"}, "pubg": {"t": "PUBG", "min": {"c": 14, "g": 10, "r": 8, "d": 40, "cn": "i5-4430", "gn": "gtx 960"}, "rec": {"c": 19, "g": 20, "r": 16, "d": 50, "cn": "i5-6600k", "gn": "gtx 1060 3gb"}, "appid": "578080"}, "stardew": {"t": "Stardew Valley", "min": {"c": 6, "g": 1, "r": 2, "d": 1, "cn": " 2 Ghz", "gn": " 256 mb video memory, shader model 3.0+"}, "rec": null, "appid": "413150"}, "amongus": {"t": "Among Us", "min": {"c": 13, "g": 1, "r": 1, "d": 0, "cn": "i3-4330", "gn": "hd graphics 4600"}, "rec": {"c": 13, "g": 5, "r": 4, "d": 0, "cn": "i3-4330", "gn": "gtx 650"}, "appid": "945360"}, "fc25": {"t": "EA SPORTS FC 25", "min": {"c": 19, "g": 14, "r": 8, "d": 100, "cn": "i5", "gn": "gtx 1050 ti"}, "rec": {"c": 28, "g": 13, "r": 12, "d": 100, "cn": "i7", "gn": "gtx 1660"}, "appid": "2669320"}, "naruto": {"t": "Naruto Storm 4", "min": {"c": 4, "g": 6, "r": 2, "d": 40, "cn": "core2 duo", "gn": " 1024 MB video card"}, "rec": null, "appid": "349040"}, "codmw2": {"t": "Call of Duty MW2", "min": {"c": 19, "g": 16, "r": 8, "d": 115, "cn": "i5-6600", "gn": "gtx 970"}, "rec": {"c": 28, "g": 34, "r": 16, "d": 115, "cn": "i7-8700k", "gn": "rx 6600"}, "appid": "1938090"}, "acodyssey": {"t": "AC Odyssey", "min": {"c": 14, "g": 8, "r": 8, "d": 0, "cn": "i5", "gn": "gtx 660"}, "rec": {"c": 18, "g": 16, "r": 8, "d": 0, "cn": "i7-3770", "gn": "gtx 970"}, "appid": "812140"}, "cs2": {"t": "Counter-Strike 2", "min": {"c": 19, "g": 6, "r": 8, "d": 85, "cn": "i5", "gn": " Video card must be 1 GB or more and sho"}, "rec": null, "appid": "730"}, "dota2": {"t": "Dota 2", "min": {"c": 8, "g": 1, "r": 4, "d": 60, "cn": " Dual core from Intel or AMD at 2.8 GHz", "gn": "8600"}, "rec": null, "appid": "570"}, "apex": {"t": "Apex Legends", "min": {"c": 13, "g": 6, "r": 6, "d": 75, "cn": "i3", "gn": "hd 7790"}, "rec": {"c": 30, "g": 16, "r": 8, "d": 75, "cn": "ryzen 5", "gn": "gtx 970"}, "appid": "1172470"}, "destiny2": {"t": "Destiny 2", "min": {"c": 6, "g": 6, "r": 6, "d": 105, "cn": "pentium g4560", "gn": "hd 7850"}, "rec": {"c": 19, "g": 16, "r": 8, "d": 105, "cn": "i5", "gn": "gtx 970"}, "appid": "1085660"}, "warframe": {"t": "Warframe", "min": {"c": 12, "g": 0, "r": 4, "d": 75, "cn": "i5", "gn": ""}, "rec": null, "appid": "230410", "partial": 1}, "poe": {"t": "Path of Exile", "min": {"c": 11, "g": 5, "r": 8, "d": 40, "cn": " Quad core 2.6GHz x86-compatible", "gn": "hd 7850"}, "rec": {"c": 12, "g": 14, "r": 16, "d": 40, "cn": " Quad core 3.2GHz x64-compatible", "gn": "gtx 1050 ti"}, "appid": "238960"}, "brawlhalla": {"t": "Brawlhalla", "min": {"c": 0, "g": 0, "r": 2, "d": 1, "cn": "", "gn": ""}, "rec": null, "appid": "291550", "partial": 1}, "albion": {"t": "Albion Online", "min": {"c": 6, "g": 1, "r": 4, "d": 2, "cn": " Intel/AMD CPU with SSE2", "gn": " Graphics card with DirectX 10 support o"}, "rec": {"c": 6, "g": 1, "r": 8, "d": 0, "cn": " Intel/AMD CPU with SSE2", "gn": " Graphics card with DirectX 10 support o"}, "appid": "761890"}, "tf2": {"t": "Team Fortress 2", "min": {"c": 6, "g": 0, "r": 0, "d": 15, "cn": " 1.7 GHz Processor or better", "gn": ""}, "rec": {"c": 3, "g": 0, "r": 1, "d": 15, "cn": "pentium 4", "gn": ""}, "appid": "440", "partial": 1}, "lostark": {"t": "Lost Ark", "min": {"c": 13, "g": 13, "r": 16, "d": 110, "cn": "i3", "gn": "gtx 1050 ti"}, "rec": {"c": 19, "g": 25, "r": 16, "d": 110, "cn": "i5", "gn": "gtx 1660 super"}, "appid": "1599340"}, "warthunder": {"t": "War Thunder", "min": {"c": 7, "g": 8, "r": 4, "d": 70, "cn": " Dual-Core 2.2 GHz", "gn": "gtx 660"}, "rec": {"c": 19, "g": 21, "r": 16, "d": 95, "cn": "i5", "gn": "rx 570"}, "appid": "236390"}, "gw2": {"t": "Guild Wars 2", "min": {"c": 8, "g": 9, "r": 8, "d": 70, "cn": "athlon x4", "gn": "hd 7970"}, "rec": null, "appid": "1284210"}, "pubgpc": {"t": "PUBG: BATTLEGROUNDS", "min": {"c": 14, "g": 10, "r": 8, "d": 40, "cn": "i5-4430", "gn": "gtx 960"}, "rec": {"c": 19, "g": 20, "r": 16, "d": 50, "cn": "i5-6600k", "gn": "gtx 1060 3gb"}, "appid": "578080"}, "marvelrivals": {"t": "Marvel Rivals", "min": {"c": 19, "g": 20, "r": 16, "d": 70, "cn": "i5-6600k", "gn": "gtx 1060"}, "rec": {"c": 19, "g": 21, "r": 16, "d": 70, "cn": "i5-10400", "gn": "rx 570"}, "appid": "2767030"}, "thefinals": {"t": "THE FINALS", "min": {"c": 19, "g": 14, "r": 12, "d": 92, "cn": "i5-6600k", "gn": "gtx 1050 ti"}, "rec": {"c": 19, "g": 21, "r": 16, "d": 0, "cn": "i5-9600k", "gn": "rx 570"}, "appid": "2073850"}, "overwatch2": {"t": "Overwatch 2", "min": {"c": 7, "g": 3, "r": 6, "d": 50, "cn": "phenom", "gn": " NVIDIA® GeForce® GTX 600 series, AMD Ra"}, "rec": {"c": 28, "g": 15, "r": 8, "d": 50, "cn": "i7", "gn": "gtx 1060"}, "appid": "2357570"}, "halo": {"t": "Halo Infinite", "min": {"c": 19, "g": 14, "r": 8, "d": 50, "cn": "i5-4440", "gn": "gtx 1050 ti"}, "rec": {"c": 28, "g": 21, "r": 16, "d": 50, "cn": "i7-9700k", "gn": "rx 570"}, "appid": "1240440"}, "swtor": {"t": "Star Wars: The Old Republic", "min": {"c": 4, "g": 6, "r": 6, "d": 75, "cn": "core 2 duo", "gn": " Star Wars: The Old Republic requires a "}, "rec": null, "appid": "1286830"}, "asphalt": {"t": "Asphalt Legends", "min": {"c": 12, "g": 1, "r": 8, "d": 10, "cn": "i3-3110m", "gn": "gt 630"}, "rec": {"c": 19, "g": 3, "r": 12, "d": 10, "cn": "i5-4460", "gn": "hd 5850"}, "appid": "1815780"}, "stumble": {"t": "Stumble Guys", "min": {"c": 6, "g": 3, "r": 4, "d": 1, "cn": "core 2 duo", "gn": "gtx 260"}, "rec": null, "appid": "1677740"}, "efootball": {"t": "eFootball", "min": {"c": 16, "g": 13, "r": 8, "d": 100, "cn": "i5-2300", "gn": "gtx 960"}, "rec": {"c": 28, "g": 22, "r": 8, "d": 100, "cn": "i7-9800k", "gn": "gtx 1660"}, "appid": "1665460"}};
+const CK_APPS=[{"n": "Google Chrome", "r": 2, "c": 3, "g": 0, "d": 1, "src": "https://support.google.com/chrome/answer/95346", "note": "أي ويندوز 10 أو أحدث ومعالج فيه SSE3. الرام مش شرط رسمي، بس 2 جيجا أقل حاجة عملية."}, {"n": "Microsoft Office / Word", "r": 4, "c": 5, "g": 0, "d": 4, "src": "https://www.microsoft.com/microsoft-365", "note": "مايكروسوفت بتنصح بـ4 جيجا رام ومساحة 4 جيجا."}, {"n": "Visual Studio Code", "r": 1, "c": 3, "g": 0, "d": 1, "src": "https://code.visualstudio.com/docs/supporting/requirements", "note": "المتطلبات الرسمية: معالج 1.6 جيجاهرتز و1 جيجا رام."}, {"n": "Adobe Photoshop", "r": 8, "c": 15, "g": 6, "d": 10, "vram": 1512, "src": "https://helpx.adobe.com/photoshop/desktop/get-started/technical-requirements-installation/adobe-photoshop-on-desktop-technical-requirements.html", "note": "8 جيجا رام و1512 ميجا VRAM كرت شاشة، ومعالج يدعم AVX2."}, {"n": "Adobe Premiere Pro", "r": 16, "c": 30, "g": 20, "d": 20, "vram": 4096, "src": "https://helpx.adobe.com/premiere/desktop/get-started/technical-requirements/processor-memory-and-gpu-recommendations.html", "note": "أدوبي بتنصح بـ32 جيجا رام و8 كور و4 جيجا VRAM؛ 16 جيجا الحد العملي."}, {"n": "Android Studio", "r": 8, "c": 20, "g": 0, "d": 10, "src": "https://developer.android.com/studio", "note": "8 جيجا رام الحد الأدنى و16 جيجا للراحة."}, {"n": "Blender", "r": 8, "c": 20, "g": 6, "d": 2, "vram": 2048, "src": "https://www.blender.org/download/requirements/", "note": "8 جيجا رام و2 جيجا VRAM كحد أدنى، و32 جيجا للراحة."}, {"n": "DaVinci Resolve", "r": 16, "c": 30, "g": 20, "d": 10, "vram": 4096, "src": "https://www.blackmagicdesign.com/products/davinciresolve", "note": "16 جيجا رام و4 جيجا VRAM كحد أدنى."}];
+(function(){
+ const ckCpu=$("#ckCpuSel"),ckGpu=$("#ckGpuSel"),ckRam=$("#ckRamSel"),ckDisk=$("#ckDiskSel");
+ function fill(sel,arr,val,fmt){sel.innerHTML=arr.map(function(x){var v=typeof x==="object"?x[1]:x;var n=typeof x==="object"?x[0]:(fmt?fmt(x):x);return '<option value="'+v+'">'+n+"</option>"}).join("");}
+ function optName(x){return typeof x==="object"?x[0]:String(x)}
+ const cpus=CK_CPUS, gpus=CK_GPUS;
+ function paint(){
+   var cq=($("#ckCpuQ").value||"").toLowerCase(), gq=($("#ckGpuQ").value||"").toLowerCase();
+   var cs=cpus.filter(function(x){return x[0].toLowerCase().indexOf(cq)>=0});
+   var gs=gpus.filter(function(x){return x[0].toLowerCase().indexOf(gq)>=0});
+   var pc=ckCpu.value, pg=ckGpu.value;
+   fill(ckCpu,cs.map(function(x){return [x[0],x[1]]}),pc);
+   fill(ckGpu,gs.map(function(x){return [x[0],x[1]]}),pg);
+   if(cs.some(function(x){return String(x[1])===pc}))ckCpu.value=pc;
+   if(gs.some(function(x){return String(x[1])===pg}))ckGpu.value=pg;
+ }
+ fill(ckRamSel,CK_RAMS,null,function(x){return x+" جيجا"});
+ fill(ckDiskSel,CK_DISKS,null,function(x){return x>=1024?(x/1024)+" تيرا":x+" جيجا"});
+ paint();
+ function cur(){return {c:parseInt(ckCpu.value,10)||0,g:parseInt(ckGpu.value,10)||0,r:parseInt(ckRamSel.value,10)||0,d:parseInt(ckDiskSel.value,10)||0};}
+ function judge(req,u){
+   if(!req)return null;
+   var miss=[],near=false;
+   if(req.r&&u.r<req.r)miss.push("الرام (محتاجة "+req.r+" جيجا وعندك "+u.r+")");
+   if(req.c&&u.c<req.c){miss.push("المعالج ("+req.cn+")");}
+   if(req.g&&u.g<req.g){miss.push("كرت الشاشة ("+req.gn+")");}
+   if(req.d&&u.d<req.d)miss.push("المساحة (محتاجة "+req.d+" جيجا)");
+   if(miss.length)return {k:"no",why:"مش هتشغّل: "+miss.join("، ")};
+   var below=[];
+   if(req.r&&u.r<req.r*1.15)below.push("الرام");
+   if(req.c&&u.c<req.c*1.15)below.push("المعالج");
+   if(req.g&&u.g<req.g*1.15)below.push("كرت الشاشة");
+   var rec=req.rec;
+   if(rec){
+     var low=[];
+     if(rec.r&&u.r<rec.r)low.push("رام");
+     if(rec.c&&u.c<rec.c)low.push("معالج");
+     if(rec.g&&u.g<rec.g)low.push("كرت شاشة");
+     if(low.length)return {k:"low",why:"هتشغّل على إعدادات منخفضة (720p / جرافيك Low) — الحد الموصى به أعلى في: "+low.join("، ")};
+     return {k:"ok",why:"هتشغّل مريح على الإعدادات الموصى بها من اللعبة"};
+   }
+   return {k:"low",why:"هتشغّل على الحد الأدنى"+(below.length?" — "+below.join("، ")+" قريب من الحد":"")+"، جرّب إعدادات منخفضة"};
+ }
+ function row(img,name,ver,why){
+   var lab=ver.k==="ok"?"يشغّل مريح":ver.k==="low"?"إعدادات منخفضة":"مش هيشغّل";
+   return '<div class="ck-row">'+(img?'<img src="'+img+'" alt="" loading="lazy">':'')+'<div class="m"><div class="nm">'+name+'</div><div class="why">'+why+"</div></div><span class=\"ck-b b-"+(ver.k==="ok"?"ok":ver.k==="low"?"low":"no")+'">'+lab+"</span></div>";
+ }
+ function render(){
+   var u=cur(),ok=[],low=[],no=[];
+   Object.keys(CK_GAMES).forEach(function(id){
+     var g=CK_GAMES[id],v=judge(Object.assign({},g.min,{rec:g.rec}),u);
+     if(!v)return;
+     var img="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/"+g.appid+"/library_600x900.jpg";
+     var html=row(img,g.t,v,v.why+(g.partial?" (المتطلبات الرسمية على ستيم ناقصة تفاصيل)":""));
+     if(v.k==="ok")ok.push(html);else if(v.k==="low")low.push(html);else no.push(html);
+   });
+   $("#ckVerdict").innerHTML='<div class="ck-h2">الألعاب — '+ok.length+" يشغّل مريح · "+low.length+" إعدادات منخفضة · "+no.length+' مش هيشغّل</div>'+ok.join("")+low.join("")+no.join("");
+   var a="";
+   CK_APPS.forEach(function(p){
+     var miss=[],lowp=[];
+     var ramShort=(p.r&&u.r<p.r)?p.r:0;
+     if(ramShort&&u.r>=p.r*0.6){}else if(ramShort)miss.push("الرام (محتاج "+p.r+" جيجا)");
+     if(p.c&&u.c<p.c)miss.push("المعالج");
+     if(p.g&&u.g<p.g)miss.push("كرت الشاشة");
+     if(p.d&&u.d<p.d)miss.push("المساحة");
+     var k;
+     if(miss.length)k={k:"no",why:"مش هيشتغل: "+miss.join("، ")};
+     else if(ramShort)k={k:"low",why:"هيشتغل بس هيتعب: الرام أقل من "+p.r+" جيجا المطلوبة"};
+     else if(p.r&&u.r<p.r*1.5)k={k:"low",why:"هيشتغل بس تقيل — على الحد الأدنى"};
+     else k={k:"ok",why:"هيشتغل كويس"};
+     a+=row("",p.n,k,k.why+' <a href="'+p.src+'" target="_blank" rel="noopener" style="color:#8b7bff">المتطلبات الرسمية</a>');
+   });
+   $("#ckApps").innerHTML=a;
+ }
+ ckCpu.addEventListener("change",render);ckGpu.addEventListener("change",render);
+ ckRamSel.addEventListener("change",render);ckDiskSel.addEventListener("change",render);
+ $("#ckCpuQ").addEventListener("input",function(){paint();render()});
+ $("#ckGpuQ").addEventListener("input",function(){paint();render()});
+ $("#ckPreset").addEventListener("click",function(){
+   $("#ckCpuQ").value="";$("#ckGpuQ").value="";paint();ckCpu.value="5";ckGpu.value="1";
+   ckRamSel.value="3";ckDiskSel.value="256";render();
+   toast("اتحسب على لابتوب 2011: Pentium + 3 جيجا رام");
+ });
+ render();
+})();
+
 </script>
 </body>
 </html>
