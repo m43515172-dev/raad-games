@@ -4,6 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#080b14">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png" sizes="192x192">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="رعد جيمز">
 <meta name="description" content="رعد جيمز لتحميل الألعاب الإلكترونية: أكشن ومغامرات وسباق ورياضة بأسعار بالجنيه المصري، وتسليم رقمي فوري على واتساب.">
 <meta name="google-site-verification" content="DG4T30Fjp5cvScQbxwVnuZV7yWkxWgjWQEIMedL_dPE">
 <meta name="robots" content="index,follow,max-image-preview:large">
@@ -197,8 +204,30 @@ a{color:inherit;text-decoration:none}
 body.owner{padding-top:44px}
 body.owner .hd{top:44px}
 .obadge{display:none;margin:0 auto 12px;padding:8px 14px;border-radius:10px;background:rgba(255,93,115,.15);border:1px solid rgba(255,93,115,.55);color:#ff9aa9;font-size:12.5px;font-weight:800}
+.hero-copy{display:grid;gap:16px;min-width:0}
+.hero-art{position:relative;display:flex;justify-content:center;align-items:flex-end;gap:9px;height:132px;margin-top:4px}
+.ha{width:74px;height:102px;border-radius:12px;overflow:hidden;border:1px solid var(--line2);box-shadow:0 16px 30px -16px #000;flex:0 0 auto;background:#111a2b}
+.ha img{width:100%;height:100%;object-fit:cover}
+.ha:nth-child(1){transform:rotate(-6deg) translateY(8px)}
+.ha:nth-child(2){transform:scale(1.07);z-index:2;box-shadow:0 20px 36px -16px #000}
+.ha:nth-child(3){transform:rotate(6deg) translateY(8px)}
+.ha-ribbon{position:absolute;bottom:-2px;left:50%;transform:translateX(-50%);z-index:3;display:flex;align-items:center;gap:6px;padding:5px 12px;border-radius:99px;background:rgba(10,14,26,.9);border:1px solid rgba(109,94,252,.5);font-size:11px;font-weight:800;color:#dbe2ff;white-space:nowrap;backdrop-filter:blur(6px)}
+.ha-ribbon i{width:6px;height:6px;border-radius:50%;background:var(--brand2);box-shadow:0 0 8px var(--brand2)}
+.mid:after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(8,11,20,.55),transparent 45%);pointer-events:none}
+.card:hover{box-shadow:0 0 0 1px rgba(109,94,252,.45),0 18px 40px -18px #000}
+/* install banner */
+.ib{position:fixed;inset-inline:10px;bottom:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:85;display:none;align-items:center;gap:11px;padding:11px 13px;border-radius:16px;background:#131b2d;border:1px solid rgba(109,94,252,.45);box-shadow:0 18px 40px -14px #000;transform:translateY(14px);opacity:0;transition:opacity .25s,transform .25s}
+.ib.on{display:flex;opacity:1;transform:none}
+.ib img{width:42px;height:42px;border-radius:11px;flex:0 0 auto}
+.ib .t{flex:1;min-width:0;line-height:1.35}
+.ib .t b{display:block;font-size:12.5px}
+.ib .t span{display:block;font-size:11px;color:var(--muted)}
+.ib .acts{display:flex;flex-direction:column;gap:4px;flex:0 0 auto}
+.ib .yes{padding:8px 14px;border-radius:10px;background:linear-gradient(135deg,var(--brand),#8b7bff);color:#fff;font-size:12.5px;font-weight:800;white-space:nowrap}
+.ib .no{font-size:11px;color:#8f9ab7;white-space:nowrap}
+.ib .x{position:absolute;top:-8px;inset-inline-start:-8px;width:24px;height:24px;border-radius:50%;background:#222c44;border:1px solid var(--line2);display:grid;place-items:center;font-size:14px;color:#c3cde6}
 @media(min-width:560px){.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.hero h1{font-size:38px}.hero p{font-size:15.5px}}
-@media(min-width:820px){.wrap{padding:0 24px}.hero{padding:50px 0 32px}.hero h1{font-size:46px}.grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}.bd h3{font-size:14.5px}.co{grid-template-columns:1.25fr .9fr;align-items:start}.ft-g{grid-template-columns:1fr auto;align-items:center}.hd-in{height:70px}.mark{width:42px;height:42px;font-size:21px}.brand b{font-size:16.5px}}
+@media(min-width:820px){.ib{inset-inline:auto;inset-inline-start:24px;width:390px}.hero-in{grid-template-columns:1fr 300px;gap:24px;align-items:center}.hero-art{height:270px;gap:12px}.ha{width:118px;height:162px}.wrap{padding:0 24px}.hero{padding:50px 0 32px}.hero h1{font-size:46px}.grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}.bd h3{font-size:14.5px}.co{grid-template-columns:1.25fr .9fr;align-items:start}.ft-g{grid-template-columns:1fr auto;align-items:center}.hd-in{height:70px}.mark{width:42px;height:42px;font-size:21px}.brand b{font-size:16.5px}}
 @media(min-width:1024px){.grid{grid-template-columns:repeat(5,minmax(0,1fr))}.hero h1{font-size:52px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -212,7 +241,7 @@ body.owner .hd{top:44px}
     <span class="cnt" id="cnt">0</span></button></div>
 </div></header>
 <main id="vShop" class="view on">
-  <section class="hero"><div class="wrap hero-in">
+  <section class="hero"><div class="wrap hero-in"><div class="hero-copy">
     <span class="pill"><i></i> تسليم فوري بعد تأكيد الطلب</span>
     <h1>ألعابك المفضلة<br><em>بأسعار مصرية</em></h1>
     <p class="vh">رعد جيمز — تحميل ألعاب إلكترونية أصلية بأسعار بالجنيه المصري.</p>
@@ -222,6 +251,13 @@ body.owner .hd{top:44px}
       <button class="btn btn-g" id="offersBtn">شوف العروض</button>
     </div>
     <div class="trust"><span>✓ أسعار بالجنيه المصري</span><span>✓ دعم على واتساب</span><span>✓ استبدال لو المفتاح مش شغال</span></div>
+  </div>
+  <div class="hero-art" aria-hidden="true">
+    <div class="ha"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/271590/library_600x900.jpg" alt=""></div>
+    <div class="ha"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1091500/library_600x900.jpg" alt=""></div>
+    <div class="ha"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2669320/library_600x900.jpg" alt=""></div>
+    <div class="ha-ribbon"><i></i> 18 لعبة · تسليم فوري</div>
+  </div>
   </div></section>
   <div class="wrap tb">
     <div class="srch">
@@ -305,6 +341,12 @@ body.owner .hd{top:44px}
     <p class="nte">التسليم رقمي وفوري بعد تأكيد البائع.</p>
   </div>
 </aside>
+<div class="ib" id="ib">
+  <img src="icon-192.png" alt="">
+  <div class="t"><b>ثبّت رعد جيمز على موبايلك</b><span id="ibMsg">تفتح أسرع وتشتغل من غير نت</span><span id="ibIos" style="display:none">اضغط زر المشاركة ⤴ بعدين «إضافة إلى الشاشة الرئيسية»</span></div>
+  <div class="acts"><button class="yes" id="ibYes">تثبيت</button><button class="no" id="ibNo">مش دلوقتي</button></div>
+  <button class="x" id="ibX" aria-label="قفل">×</button>
+</div>
 <div class="ts" id="ts"></div>
 
 <footer class="ft"><div class="wrap">
@@ -507,6 +549,43 @@ $("#ownOff").addEventListener("click",function(){
   try{history.replaceState(null,"",location.pathname+location.search)}catch(e){location.hash=""}
   ownSet(false);toast("تم إيقاف وضع المالك");
 });
+
+/* ========== تثبيت التطبيق ========== */
+const IB_KEY="raad_install_v1";
+function ibHide(){const e=$("#ib");e.classList.remove("on");setTimeout(()=>{e.style.display="none"},260)}
+function ibDismiss(){try{localStorage.setItem(IB_KEY,String(Date.now()))}catch(e){}ibHide()}
+function ibShow(mode){
+  const e=$("#ib");if(!e)return;
+  if(mode==="ios"){$("#ibYes").style.display="none";$("#ibMsg").style.display="none";$("#ibIos").style.display="block"}
+  e.style.display="flex";requestAnimationFrame(()=>e.classList.add("on"));
+}
+function ibAllowed(){
+  try{
+    const v=localStorage.getItem(IB_KEY);
+    if(v==="installed")return false;
+    const t=parseInt(v||"0",10);
+    if(t&&Date.now()-t<2592000000)return false;
+  }catch(e){}
+  if(window.matchMedia("(display-mode: standalone)").matches||navigator.standalone)return false;
+  return true;
+}
+let installPrompt=null;
+window.addEventListener("beforeinstallprompt",function(e){
+  e.preventDefault();installPrompt=e;
+  if(ibAllowed())setTimeout(()=>ibShow("android"),2200);
+});
+window.addEventListener("appinstalled",function(){try{localStorage.setItem(IB_KEY,"installed")}catch(e){}ibHide()});
+$("#ibYes").addEventListener("click",function(){
+  if(!installPrompt){ibHide();return}
+  installPrompt.prompt();
+  installPrompt.userChoice.then(function(r){if(r&&r.outcome==="accepted"){try{localStorage.setItem(IB_KEY,"installed")}catch(e){}}installPrompt=null;ibHide()}).catch(function(){ibHide()});
+});
+$("#ibNo").addEventListener("click",ibDismiss);
+$("#ibX").addEventListener("click",ibDismiss);
+if(/iPad|iPhone|iPod/.test(navigator.userAgent)&&!window.MSStream&&ibAllowed())setTimeout(()=>ibShow("ios"),2400);
+if("serviceWorker" in navigator&&location.protocol==="https:"){
+  window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})});
+}
 
 /* ================= تشغيل ================= */
 $("#yr").textContent=new Date().getFullYear();
