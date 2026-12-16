@@ -240,8 +240,22 @@ body.owner .hd{top:44px}
 .freehero h1{margin:0 0 6px;font-size:26px;font-weight:800;line-height:1.25}
 .freehero h1 em{font-style:normal;background:linear-gradient(100deg,#25d366,#22d3ee);-webkit-background-clip:text;background-clip:text;color:transparent}
 .freehero p{margin:0 0 10px;color:var(--muted);font-size:13.5px}
+.feat{grid-column:1/-1;display:grid;grid-template-columns:1fr;background:linear-gradient(135deg,#1b1533,#121a2b 60%);border:1px solid rgba(247,185,85,.4);border-radius:var(--r);overflow:hidden;box-shadow:0 18px 40px -22px #000}
+.feat-img{position:relative;aspect-ratio:16/9;overflow:hidden;background:#0e1526}
+.feat-img img{width:100%;height:100%;object-fit:cover}
+.feat-body{padding:13px 14px 15px;display:grid;gap:7px}
+.feat-body h3{margin:0;font-size:18px;font-weight:800;display:flex;align-items:center;gap:8px;flex-wrap:wrap;letter-spacing:.3px}
+.soon{font-size:10.5px;font-weight:800;padding:4px 8px;border-radius:7px;background:rgba(247,185,85,.16);color:#f7b955;border:1px solid rgba(247,185,85,.5)}
+.feat-body p{margin:0;font-size:12.5px;color:var(--muted);line-height:1.65}
+.plats{display:flex;gap:6px;flex-wrap:wrap}
+.plats span{font-size:10.5px;padding:4px 8px;border-radius:7px;background:rgba(255,255,255,.06);border:1px solid var(--line);color:#cdd6ee}
+.pre{margin-top:2px;display:flex;align-items:center;justify-content:center;gap:7px;padding:12px;border-radius:12px;font-size:13.5px;font-weight:800;color:#241a00;background:linear-gradient(135deg,#f7b955,#ffd89b)}
+.pre:active{transform:scale(.98)}
+.pre svg{width:16px;height:16px;stroke:#241a00;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.av{font-style:normal;color:#25d366;font-weight:700}
+.ofs{justify-self:center;font-size:11.5px;color:#9aa6c4;text-decoration:underline;padding:2px}
 @media(max-width:430px){.brand span{display:none}.brand b{font-size:13.5px}.nt{padding:6px 9px;font-size:11.5px}.navtabs{margin-inline-start:6px}}
-@media(min-width:560px){.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.hero h1{font-size:38px}.hero p{font-size:15.5px}}
+@media(min-width:560px){.feat{grid-template-columns:280px 1fr}.feat-img{aspect-ratio:auto;height:100%;min-height:200px}.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.hero h1{font-size:38px}.hero p{font-size:15.5px}}
 @media(min-width:820px){.ib{inset-inline:auto;inset-inline-start:24px;width:390px}.hero-in{grid-template-columns:1fr 300px;gap:24px;align-items:center}.hero-art{height:270px;gap:12px}.ha{width:118px;height:162px}.wrap{padding:0 24px}.hero{padding:50px 0 32px}.hero h1{font-size:46px}.grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}.bd h3{font-size:14.5px}.co{grid-template-columns:1.25fr .9fr;align-items:start}.ft-g{grid-template-columns:1fr auto;align-items:center}.hd-in{height:70px}.mark{width:42px;height:42px;font-size:21px}.brand b{font-size:16.5px}}
 @media(min-width:1024px){.grid{grid-template-columns:repeat(5,minmax(0,1fr))}.hero h1{font-size:52px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
@@ -349,7 +363,7 @@ body.owner .hd{top:44px}
 <main id="vFree" class="view">
   <section class="wrap freehero">
     <h1>ألعاب <em>مجانية</em> 100%</h1>
-    <p>34 لعبة مجانية رسمية — التحميل من المصدر الرسمي على طول، من غير أي ملفات معدّلة أو كراكات.</p>
+    <p>34 لعبة مجانية كلها متاحة للعب فورًا، والتحميل من المصدر الرسمي على طول — من غير أي ملفات معدّلة أو كراكات.</p>
     <div class="trust"><span>✓ روابط رسمية</span><span>✓ مجانية بالكامل</span><span>✓ أندرويد وكمبيوتر</span></div>
   </section>
   <div class="wrap tb">
@@ -492,16 +506,26 @@ function fShown(){
   if(fSort==="p")a=a.slice().sort((x,y)=>(x.pf==="p"?0:1)-(y.pf==="p"?0:1));
   return a;
 }
+function featCard(){
+  return '<article class="feat"><div class="feat-img"><img src="ananta.jpg" alt="ANANTA" loading="lazy"></div><div class="feat-body">'+
+  '<h3>ANANTA <span class="soon">لسه مش نازلة</span></h3>'+
+  '<p>لعبة عالم مفتوح أنمي من NetEase و Naked Rain — بتنزل يوم 15 يناير 2027 على الموبايل والكمبيوتر وPS5. مفيش نسخة تجريبية ومفيش تحميل قبل التاريخ ده — التسجيل المسبق بس.</p>'+
+  '<div class="plats"><span>موبايل</span><span>كمبيوتر</span><span>PS5</span></div>'+
+  '<a class="pre" href="https://play.google.com/store/apps/details?id=com.netease.anantana" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>سجّل قبل النزول على Google Play</a>'+
+  '<a class="ofs" href="https://www.anantagame.com/" target="_blank" rel="noopener">الموقع الرسمي</a>'+
+  '</div></article>';
+}
 function fCard(g){
   const badge=g.pf==="a"?'<span class="a">أندرويد</span>':'<span class="p">كمبيوتر</span>';
   return '<article class="card"><div class="mid"><div class="pf">'+badge+'</div><img src="'+g.img+'" alt="غلاف '+g.title+'" loading="lazy"></div>'+
-  '<div class="bd"><span class="cat">'+g.cat+'</span><h3>'+g.title+'</h3><p>'+g.desc+'</p>'+
+  '<div class="bd"><span class="cat">'+g.cat+'<i class="av"> · متاح فورًا</i></span><h3>'+g.title+'</h3><p>'+g.desc+'</p>'+
   '<a class="dl" href="'+g.link+'" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 4v11"/><path d="M7 11l5 5 5-5"/><path d="M5 20h14"/></svg>تحميل</a></div></article>';
 }
 function drawFree(){
   const a=fShown(),G=$("#fgrid");
+  const feat=(fCat==="الكل"&&!fQ)?featCard():"";
   if(!a.length){G.innerHTML='<div class="empty"><b>مفيش نتايج</b>جرّب كلمة تانية أو قسم مختلف.</div>'}
-  else{G.innerHTML=a.map(fCard).join("")}
+  else{G.innerHTML=feat+a.map(fCard).join("")}
   $("#fcount").innerHTML="<b>"+a.length+"</b> لعبة مجانية"+(fQ?' لـ «'+fQ+'»':"");
 }
 
