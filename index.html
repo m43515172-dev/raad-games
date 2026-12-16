@@ -276,6 +276,14 @@ body.owner .hd{top:44px}
 @media(min-width:820px){.ib{inset-inline:auto;inset-inline-start:24px;width:390px}.hero-in{grid-template-columns:1fr 300px;gap:24px;align-items:center}.hero-art{height:270px;gap:12px}.ha{width:118px;height:162px}.wrap{padding:0 24px}.hero{padding:50px 0 32px}.hero h1{font-size:46px}.grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}.bd h3{font-size:14.5px}.co{grid-template-columns:1.25fr .9fr;align-items:start}.ft-g{grid-template-columns:1fr auto;align-items:center}.hd-in{height:70px}.mark{width:42px;height:42px;font-size:21px}.brand b{font-size:16.5px}}
 @media(min-width:1024px){.grid{grid-template-columns:repeat(5,minmax(0,1fr))}.hero h1{font-size:52px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.dt-vid:empty{display:none}
+.dt-vid{margin:14px 0 4px;border-radius:14px;overflow:hidden;background:#000;position:relative}
+.dt-vid iframe{display:block;width:100%;aspect-ratio:16/9;border:0}
+.dt-play{position:relative;display:block;width:100%;padding:0;border:0;background:#000;cursor:pointer}
+.dt-play img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;opacity:.72}
+.dt-play .pl{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+.dt-play .pl svg{width:64px;height:64px;fill:#fff;background:rgba(0,0,0,.55);border-radius:50%;padding:14px;box-shadow:0 6px 24px rgba(0,0,0,.5)}
+.dt-play b{position:absolute;inset-inline:0;bottom:0;padding:10px 14px;color:#fff;font-size:14px;background:linear-gradient(transparent,rgba(0,0,0,.8));text-align:start}
 </style>
 </head>
 <body>
@@ -408,6 +416,7 @@ body.owner .hd{top:44px}
     <h2 id="dtTitle"></h2>
     <div class="dt-plats" id="dtPlats"></div>
     <p class="dt-desc" id="dtDesc"></p>
+    <div class="dt-vid" id="dtVid"></div>
     <div class="dt-shots" id="dtShots"></div>
     <div id="dtCta"></div>
   </div>
@@ -780,6 +789,7 @@ $("#ownOff").addEventListener("click",function(){
 });
 
 /* ========== شاشة تفاصيل اللعبة ========== */
+const TRAILERS={"gta5":"hvoD7ehZPcM","cyberpunk":"8X2kIfS6fb8","eldenring":"E3Huy2cdih0","rdr2":"F63h3v9QV7w","witcher3":"c0i88t0Kacs","gow":"K0u_kAWLJOA","spiderman":"1E051WtpyWg","re4":"Id2EaldBaWw","hogwarts":"BtyBjOW8sGY","forza5":"YY2GX_7wR7Y","pubg":"H6SKmGj_-f0","stardew":"ot7uXNQskhs","amongus":"0YKjFoGxbec","fc25":"pBM2xyco_Kg","naruto":"SeBnDAD7mHE","codmw2":"0NBsJlhdJms","cs2":"nSE38xjMLqE","apex":"innmNewjkuk","destiny2":"hdWkpbPTpmE","warframe":"hcfQbzCHVvk","poe":"R-UG3642raQ","brawlhalla":"dAj-8TnFuSM","albion":"eBU_Fxd0Jf4","lostark":"Dhc30WRb0n0","warthunder":"miVz9nsMYEw","gw2":"Em0Sd60iI2w","pubgpc":"u1oqfdh4xBY","marvelrivals":"RTnsfVGxdjM","thefinals":"ZoZ9VJHRnNg","overwatch2":"GKXS_YA9s7E","halo":"PyMlV5_HRWk","pubgm":"uCd6tbUAy6o","codm":"n4b8FRUDNZo","genshin":"TAlKhARUcoY","freefire":"cZellFU5heQ","brawlstars":"CaryjOdYFa0","clashroyale":"TJryIc0Cwy4","clashofclans":"wXjS-20nlEg","asphalt":"rH-eZd01NEQ","roblox":"sme76WoJ_-U","stumble":"pqXx6V7XSiM","efootball":"Ijen5UPuG6U","subway":"fGy-x3H-nxU"};
 function openDetail(mode,g){
   const m=MEDIA[(mode==="s"?"s:":"f:")+g.id]||{s:[],p:[]};
   const plats=(m.p||[]).map(function(x){return x==="android"?"أندرويد":x==="windows"?"كمبيوتر":x==="mac"?"ماك":"لينكس"});
@@ -787,6 +797,9 @@ function openDetail(mode,g){
   $("#dtTitle").textContent=g.title;
   $("#dtPlats").innerHTML=plats.map(function(p){return "<span>"+p+"</span>"}).join("");
   $("#dtDesc").textContent=g.desc;
+  const tv=TRAILERS[g.id];
+  $("#dtVid").innerHTML=tv?'<button class="dt-play" id="dtPlay" aria-label="شاهد الإعلان الرسمي"><img src="https://i.ytimg.com/vi/'+tv+'/hqdefault.jpg" alt=""><span class="pl"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><b>شاهد الإعلان الرسمي</b></button>':'';
+  if(tv){$("#dtPlay").onclick=function(){this.parentNode.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+tv+'?autoplay=1&rel=0&playsinline=1" title="الإعلان الرسمي" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen loading="lazy" frameborder="0"></iframe>'}};
   $("#dtShots").innerHTML=(m.s||[]).map(function(u){return '<img src="'+u+'" alt="صورة من '+g.title+'" loading="lazy">'}).join("");
   if(mode==="s"){
     $("#dtCta").innerHTML='<div class="dt-price"><b>'+money(g.price)+'</b>'+(g.oldPrice>g.price?'<span class="old">'+money(g.oldPrice)+"</span>":"")+"</div>"+
@@ -797,7 +810,7 @@ function openDetail(mode,g){
   }
   $("#dt").classList.add("on");document.body.classList.add("lock");
 }
-function closeDetail(){$("#dt").classList.remove("on");document.body.classList.remove("lock")}
+function closeDetail(){$("#dt").classList.remove("on");document.body.classList.remove("lock");var v=$("#dtVid");if(v)v.innerHTML=""}
 $("#dtX").addEventListener("click",closeDetail);
 $("#dt").addEventListener("click",function(e){if(e.target.id==="dt")closeDetail()});
 document.addEventListener("keydown",function(e){if(e.key==="Escape")closeDetail()});
