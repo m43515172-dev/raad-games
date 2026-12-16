@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://m43515172-dev.github.io/raad-games/sitemap.xml
